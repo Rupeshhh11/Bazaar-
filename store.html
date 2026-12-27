@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23E0115F' font-family='Arial Black' font-size='38'%3E%23%3C/text%3E%3C/svg%3E">
+    <title>Storefront | BAZAAR#</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="loaded">
+    <header class="site-header">
+        <div class="header-inner">
+            <div style="display:flex;align-items:center;gap:0.55rem;">
+                <a href="index.html" class="drawer-back-btn" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></a>
+                <a href="index.html" class="brand-logo">BAZAAR<span class="hash">#</span></a>
+            </div>
+            <nav class="header-nav">
+                <a href="index.html">All Stores</a>
+                <a href="#storeCatalog">Products</a>
+                <a href="javascript:void(0)" onclick="openTrackModal()">Track Order</a>
+            </nav>
+            <div class="global-search">
+                <i class="fa-solid fa-hashtag s-icon"></i>
+                <input type="text" id="jumpCodeInput" placeholder="Store code (e.g. 101, 102, 112)..." autocomplete="off">
+                <button class="hash-hint-btn" type="button" onclick="jumpToStore()">Go</button>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn theme-toggle-btn" type="button" title="Toggle Theme" onclick="BazaarDB.toggleTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="icon-btn" title="Bag" onclick="openCart()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge-dot hidden" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="storeMain"></main>
+
+    <div class="modal-backdrop" id="qvBackdrop" onclick="if(event.target===this) closeQuickView()">
+        <div class="qv-modal" id="qvContent"></div>
+    </div>
+
+    <div class="drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this) closeCart()">
+        <div class="cart-drawer">
+            <div class="cd-head">
+                <div style="display:flex;align-items:center;gap:0.6rem;">
+                    <button type="button" class="drawer-back-btn" id="cartBackBtn" onclick="closeCart()" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></button>
+                    <h3 id="cartHeadTitle">Your Bag <span class="cd-count-pill" id="cartHeadCount">0</span></h3>
+                </div>
+                <button type="button" class="ui-close-btn" onclick="closeCart()" aria-label="Close">&times;</button>
+            </div>
+            <div class="cd-body" id="cartBody"></div>
+            <div class="cd-foot" id="cartFoot"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="receiptBackdrop" onclick="if(event.target===this) closeReceipt()">
+        <div class="fk-receipt-box" id="receiptBox"></div>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <nav class="mobile-app-bar">
+        <a href="index.html" class="mab-item"><i class="fa-solid fa-house"></i><span>Market</span></a>
+        <a href="#storeCatalog" class="mab-item active"><i class="fa-solid fa-shirt"></i><span>Items</span></a>
+        <button class="mab-item" type="button" onclick="openTrackModal()"><i class="fa-solid fa-truck-fast"></i><span>Track</span></button>
+        <button class="mab-item" type="button" onclick="copyBioLink()"><i class="fa-solid fa-link"></i><span>Link</span></button>
+        <button class="mab-item" type="button" onclick="openCart()">
+            <i class="fa-solid fa-bag-shopping"></i><span>Bag</span>
+            <span class="badge-dot hidden" id="mobileCartCount" style="top:1px;right:4px;">0</span>
+        </button>
+    </nav>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/bag.js"></script>
+    <script src="assets/js/store-page.js"></script>
+</body>
+</html>
